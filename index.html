@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain & Reflex Arena - Game Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Header dengan Profil Menu */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .logo-section h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(to right, #00b4db, #0083b0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 180, 219, 0.3);
+        }
+
+        .logo-section .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        /* Profil Menu */
+        .profile-menu {
+            position: relative;
+            z-index: 1000;
+        }
+
+        .profile-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(0, 180, 219, 0.3);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+            border-color: #00b4db;
+        }
+
+        .profile-icon {
+            font-size: 1.5rem;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: rgba(15, 32, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(0, 180, 219, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            min-width: 300px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            display: none;
+            margin-top: 10px;
+            animation: dropdownFade 0.3s ease;
+        }
+
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-dropdown.active {
+            display: block;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 180, 219, 0.3);
+        }
+
+        .profile-header h3 {
+            color: #00b4db;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .profile-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .team-members {
+            margin-bottom: 25px;
+        }
+
+        .team-members h4 {
+            color: #00b4db;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .member-list {
+            list-style: none;
+        }
+
+        .member-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 4px solid #00b4db;
+            transition: all 0.3s ease;
+        }
+
+        .member-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .member-name {
+            font-weight: 600;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .member-nim {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-top: 3px;
+        }
+
+        .project-info {
+            background: rgba(0, 180, 219, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 180, 219, 0.3);
+        }
+
+        .project-info h4 {
+            color: #00b4db;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .close-profile {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .close-profile:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Kontainer Utama */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Menu Game */
+        .games-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00b4db, #0083b0);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .game-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #00b4db;
+        }
+
+        .game-card p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .play-btn {
+            background: linear-gradient(45deg, #00b4db, #0083b0);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 180, 219, 0.4);
+        }
+
+        /* Kontainer Game */
+        .game-container {
+            display: none;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            min-height: 500px;
+            position: relative;
+        }
+
+        .active {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .game-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #00b4db;
+        }
+
+        /* Game 1: Tebak Angka */
+        .guess-number {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .range-info {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #00b4db;
+        }
+
+        .guess-input {
+            padding: 15px;
+            font-size: 1.5rem;
+            width: 200px;
+            text-align: center;
+            border: none;
+            border-radius: 10px;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid #00b4db;
+        }
+
+        .guess-btn {
+            background: #00b4db;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .guess-btn:hover {
+            background: #0083b0;
+            transform: scale(1.05);
+        }
+
+        .message {
+            font-size: 1.3rem;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .attempts {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Game 2: Tic Tac Toe */
+        .tic-tac-toe {
+            text-align: center;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-gap: 10px;
+            justify-content: center;
+            margin: 30px auto;
+        }
+
+        .cell {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #00b4db;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cell:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .cell.x {
+            color: #00b4db;
+        }
+
+        .cell.o {
+            color: #ff416c;
+        }
+
+        .status {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            color: #00b4db;
+        }
+
+        .reset-btn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+        }
+
+        /* Game 3: Reaction Time */
+        .reaction-test {
+            text-align: center;
+        }
+
+        .reaction-area {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin: 40px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .reaction-area.waiting {
+            background: rgba(255, 65, 108, 0.2);
+            border-color: #ff416c;
+        }
+
+        .reaction-area.ready {
+            background: rgba(0, 180, 219, 0.2);
+            border-color: #00b4db;
+        }
+
+        .reaction-area.click {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: #4CAF50;
+        }
+
+        .reaction-text {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 150px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00b4db;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 5px;
+        }
+
+        .instructions {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: #00b4db;
+            margin-bottom: 15px;
+        }
+
+        .instructions ul {
+            list-style-position: inside;
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .pulse {
+            animation: pulse 1s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .profile-menu {
+                width: 100%;
+            }
+            
+            .profile-toggle {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .profile-dropdown {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 90%;
+                max-width: 350px;
+            }
+            
+            .games-menu {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .board {
+                grid-template-columns: repeat(3, 80px);
+            }
+            
+            .cell {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+            }
+            
+            .reaction-area {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .stat-box {
+                width: 100%;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Overlay saat profil terbuka */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            z-index: 999;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Overlay untuk klik di luar profil -->
+    <div class="overlay" id="overlay" onclick="closeProfile()"></div>
+
+    <div class="container">
+        <!-- Header dengan Menu Profil -->
+        <div class="header-container">
+            <div class="logo-section">
+                <h1>🧠⚡ Brain & Reflex Arena</h1>
+                <p class="subtitle">3 Games Seru dalam Satu Aplikasi!</p>
+            </div>
+            
+            <!-- Menu Profil -->
+            <div class="profile-menu">
+                <button class="profile-toggle" onclick="toggleProfile()">
+                    <span class="profile-icon">👥</span>
+                    <span>Tim Pengembang</span>
+                </button>
+                
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-header">
+                        <h3>👨‍💻 Tim Pengembang</h3>
+                        <p>Brain & Reflex Arena - Game Center</p>
+                    </div>
+                    
+                    <div class="team-members">
+                        <h4>🎮 Anggota Kelompok</h4>
+                        <ul class="member-list">
+                            <li class="member-item">
+                                <div class="member-name">Izhar</div>
+                                <div class="member-nim">NIM: 230102039</div>
+                            </li>
+                            <li class="member-item">
+                                <div class="member-name">Adith F Picauly</div>
+                                <div class="member-nim">NIM: 230102111</div>
+                            </li>
+                            <li class="member-item">
+                                <div class="member-name">Salmin S Saleh</div>
+                                <div class="member-nim">NIM: 230102055</div>
+                            </li>
+                            <li class="member-item">
+                                <div class="member-name">Umia Pattimahu</div>
+                                <div class="member-nim">NIM: 230102043</div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-info">
+                        <h4>📋 Tentang Project</h4>
+                        <p>Game Center ini dikembangkan sebagai project akhir mata kuliah Pemrograman Web. Menggunakan HTML, CSS, dan JavaScript murni tanpa framework.</p>
+                    </div>
+                    
+                    <button class="close-profile" onclick="closeProfile()">Tutup Profil</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Game -->
+        <div class="games-menu" id="menu">
+            <!-- Game 1: Tebak Angka -->
+            <div class="game-card" onclick="showGame('game1')">
+                <div class="game-icon">🔢</div>
+                <h3>Tebak Angka</h3>
+                <p>Tebak angka rahasia antara 1-100! Uji ketepatan dan keberuntungan Anda dengan tebakan yang paling sedikit.</p>
+                <button class="play-btn">Mainkan Sekarang</button>
+            </div>
+
+            <!-- Game 2: Tic Tac Toe -->
+            <div class="game-card" onclick="showGame('game2')">
+                <div class="game-icon">⭕❌</div>
+                <h3>Tic Tac Toe</h3>
+                <p>Game strategi klasik! Lawan AI dan buat garis 3 simbol berturut-turut untuk memenangkan permainan.</p>
+                <button class="play-btn">Mainkan Sekarang</button>
+            </div>
+
+            <!-- Game 3: Reaction Time -->
+            <div class="game-card" onclick="showGame('game3')">
+                <div class="game-icon">⚡</div>
+                <h3>Reaction Time</h3>
+                <p>Uji kecepatan refleks Anda! Klik secepat mungkin ketika warna berubah dan ukur waktu reaksi Anda.</p>
+                <button class="play-btn">Mainkan Sekarang</button>
+            </div>
+        </div>
+
+        <!-- Game 1: Tebak Angka -->
+        <div class="game-container" id="game1">
+            <button class="back-btn" onclick="showMenu()">← Kembali ke Menu</button>
+            <h2 class="game-title">🔢 Tebak Angka</h2>
+            
+            <div class="guess-number">
+                <div class="range-info">Saya memikirkan angka antara 1 sampai 100. Tebak angka berapa!</div>
+                
+                <input type="number" class="guess-input" id="guessInput" min="1" max="100" placeholder="Masukkan tebakan">
+                
+                <div>
+                    <button class="guess-btn" onclick="checkGuess()">Tebak!</button>
+                    <button class="guess-btn" onclick="resetGame1()">Ulangi Game</button>
+                </div>
+                
+                <div class="message" id="message">Masukkan angka dan klik Tebak!</div>
+                
+                <div class="attempts" id="attempts">
+                    Tebakan sebelumnya: -
+                </div>
+                
+                <div class="attempts">
+                    Jumlah tebakan: <span id="attemptCount">0</span>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>📋 Cara Bermain:</h3>
+                <ul>
+                    <li>Komputer memilih angka rahasia antara 1-100</li>
+                    <li>Masukkan tebakan Anda di kotak input</li>
+                    <li>Dapatkan petunjuk "Terlalu tinggi" atau "Terlalu rendah"</li>
+                    <li>Tebak dengan sesedikit mungkin percobaan!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Game 2: Tic Tac Toe -->
+        <div class="game-container" id="game2">
+            <button class="back-btn" onclick="showMenu()">← Kembali ke Menu</button>
+            <h2 class="game-title">⭕❌ Tic Tac Toe</h2>
+            
+            <div class="tic-tac-toe">
+                <div class="status" id="status">Giliran: X (Anda)</div>
+                
+                <div class="board" id="board">
+                    <!-- Sel akan dibuat dengan JavaScript -->
+                </div>
+                
+                <div>
+                    <button class="reset-btn" onclick="resetGame2()">Main Lagi</button>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>📋 Cara Bermain:</h3>
+                <ul>
+                    <li>Anda bermain sebagai X dan komputer sebagai O</li>
+                    <li>Tujuan: Buat garis 3 simbol (X) secara horizontal, vertikal, atau diagonal</li>
+                    <li>Klik kotak kosong untuk menempatkan simbol Anda</li>
+                    <li>Komputer akan merespon setelah giliran Anda</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Game 3: Reaction Time -->
+        <div class="game-container" id="game3">
+            <button class="back-btn" onclick="showMenu()">← Kembali ke Menu</button>
+            <h2 class="game-title">⚡ Reaction Time Test</h2>
+            
+            <div class="reaction-test">
+                <div class="reaction-area" id="reactionArea" onclick="handleReactionClick()">
+                    <div class="reaction-text" id="reactionText">Klik untuk mulai</div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="currentTime">-</div>
+                        <div class="stat-label">Waktu Reaksi</div>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <div class="stat-value" id="bestTime">-</div>
+                        <div class="stat-label">Terbaik</div>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <div class="stat-value" id="averageTime">-</div>
+                        <div class="stat-label">Rata-rata</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <button class="guess-btn" onclick="startReactionTest()">Mulai Test</button>
+                    <button class="guess-btn" onclick="resetGame3()">Reset Statistik</button>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>📋 Cara Bermain:</h3>
+                <ul>
+                    <li>Klik "Mulai Test" untuk memulai</li>
+                    <li>Tunggu hingga lingkaran berubah warna menjadi HIJAU</li>
+                    <li>Klik secepat mungkin saat berubah hijau!</li>
+                    <li>Jika klik terlalu cepat (saat merah), test gagal</li>
+                    <li>Coba dapatkan waktu reaksi tercepat!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🧠⚡ Brain & Reflex Arena - Dibuat dengan HTML, CSS, dan JavaScript | © 2024</p>
+        <p>👥 Tim Pengembang: Izhar, Adith, Salmin, Umia</p>
+        <p>Tekan F12 untuk melihat kode sumber game ini!</p>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentGame = 'menu';
+        let game1 = {
+            secretNumber: Math.floor(Math.random() * 100) + 1,
+            attempts: 0,
+            previousGuesses: []
+        };
+
+        let game2 = {
+            board: Array(9).fill(''),
+            currentPlayer: 'X',
+            gameActive: true,
+            scores: { X: 0, O: 0, draws: 0 }
+        };
+
+        let game3 = {
+            waiting: false,
+            startTime: 0,
+            reactionTimes: [],
+            bestTime: null,
+            averageTime: null,
+            testActive: false
+        };
+
+        // Profile Menu Functions
+        function toggleProfile() {
+            const dropdown = document.getElementById('profileDropdown');
+            const overlay = document.getElementById('overlay');
+            
+            dropdown.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Prevent body scroll when profile is open
+            document.body.style.overflow = dropdown.classList.contains('active') ? 'hidden' : '';
+        }
+
+        function closeProfile() {
+            const dropdown = document.getElementById('profileDropdown');
+            const overlay = document.getElementById('overlay');
+            
+            dropdown.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close profile when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('profileDropdown');
+            const profileToggle = document.querySelector('.profile-toggle');
+            
+            if (dropdown.classList.contains('active') && 
+                !dropdown.contains(event.target) && 
+                !profileToggle.contains(event.target)) {
+                closeProfile();
+            }
+        });
+
+        // Close profile with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeProfile();
+            }
+        });
+
+        // Show/hide game functions
+        function showGame(gameId) {
+            closeProfile(); // Close profile if open
+            document.getElementById('menu').style.display = 'none';
+            document.querySelectorAll('.game-container').forEach(game => {
+                game.classList.remove('active');
+            });
+            
+            document.getElementById(gameId).classList.add('active');
+            currentGame = gameId;
+            
+            // Initialize game if needed
+            if (gameId === 'game2') {
+                initializeTicTacToe();
+            }
+        }
+
+        function showMenu() {
+            closeProfile(); // Close profile if open
+            document.querySelectorAll('.game-container').forEach(game => {
+                game.classList.remove('active');
+            });
+            document.getElementById('menu').style.display = 'grid';
+            currentGame = 'menu';
+        }
+
+        // ======================
+        // GAME 1: TEBAK ANGKA
+        // ======================
+        function checkGuess() {
+            const input = document.getElementById('guessInput');
+            const message = document.getElementById('message');
+            const attempts = document.getElementById('attempts');
+            const attemptCount = document.getElementById('attemptCount');
+            
+            const guess = parseInt(input.value);
+            
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                message.textContent = 'Masukkan angka antara 1-100!';
+                message.style.color = '#ff416c';
+                return;
+            }
+            
+            game1.attempts++;
+            game1.previousGuesses.push(guess);
+            
+            if (guess === game1.secretNumber) {
+                message.textContent = `🎉 Selamat! Anda benar! Angka rahasia adalah ${game1.secretNumber}`;
+                message.style.color = '#4CAF50';
+                message.classList.add('pulse');
+                setTimeout(() => message.classList.remove('pulse'), 1000);
+                
+                // Update attempts display
+                attempts.textContent = `Tebakan sebelumnya: ${game1.previousGuesses.join(', ')}`;
+                attemptCount.textContent = game1.attempts;
+                
+                // Disable input
+                input.disabled = true;
+            } else if (guess < game1.secretNumber) {
+                message.textContent = '📈 Terlalu rendah! Coba angka yang lebih besar.';
+                message.style.color = '#00b4db';
+            } else {
+                message.textContent = '📉 Terlalu tinggi! Coba angka yang lebih kecil.';
+                message.style.color = '#ff416c';
+            }
+            
+            // Update attempts display
+            attempts.textContent = `Tebakan sebelumnya: ${game1.previousGuesses.join(', ')}`;
+            attemptCount.textContent = game1.attempts;
+            
+            // Clear input
+            input.value = '';
+            input.focus();
+        }
+
+        function resetGame1() {
+            game1.secretNumber = Math.floor(Math.random() * 100) + 1;
+            game1.attempts = 0;
+            game1.previousGuesses = [];
+            
+            document.getElementById('message').textContent = 'Masukkan angka dan klik Tebak!';
+            document.getElementById('message').style.color = 'white';
+            document.getElementById('attempts').textContent = 'Tebakan sebelumnya: -';
+            document.getElementById('attemptCount').textContent = '0';
+            document.getElementById('guessInput').disabled = false;
+            document.getElementById('guessInput').value = '';
+            document.getElementById('guessInput').focus();
+        }
+
+        // ======================
+        // GAME 2: TIC TAC TOE
+        // ======================
+        function initializeTicTacToe() {
+            const boardElement = document.getElementById('board');
+            boardElement.innerHTML = '';
+            
+            // Create cells
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.dataset.index = i;
+                cell.addEventListener('click', () => handleCellClick(i));
+                boardElement.appendChild(cell);
+            }
+            
+            // Reset game state
+            game2.board.fill('');
+            game2.currentPlayer = 'X';
+            game2.gameActive = true;
+            
+            updateStatus();
+        }
+
+        function handleCellClick(index) {
+            if (!game2.gameActive || game2.board[index] !== '') {
+                return;
+            }
+            
+            // Human move
+            game2.board[index] = 'X';
+            updateBoard();
+            
+            if (checkWinner('X')) {
+                game2.gameActive = false;
+                document.getElementById('status').textContent = '🎉 Anda Menang!';
+                document.getElementById('status').style.color = '#4CAF50';
+                return;
+            }
+            
+            if (isBoardFull()) {
+                game2.gameActive = false;
+                document.getElementById('status').textContent = '🤝 Seri!';
+                document.getElementById('status').style.color = '#FFC107';
+                return;
+            }
+            
+            // AI move
+            setTimeout(() => {
+                const aiMove = getBestMove();
+                if (aiMove !== -1) {
+                    game2.board[aiMove] = 'O';
+                    updateBoard();
+                    
+                    if (checkWinner('O')) {
+                        game2.gameActive = false;
+                        document.getElementById('status').textContent = '🤖 Komputer Menang!';
+                        document.getElementById('status').style.color = '#ff416c';
+                        return;
+                    }
+                    
+                    if (isBoardFull()) {
+                        game2.gameActive = false;
+                        document.getElementById('status').textContent = '🤝 Seri!';
+                        document.getElementById('status').style.color = '#FFC107';
+                        return;
+                    }
+                }
+                
+                updateStatus();
+            }, 500);
+        }
+
+        function getBestMove() {
+            // Simple AI: First try to win, then block, then random
+            // Check for winning move
+            for (let i = 0; i < 9; i++) {
+                if (game2.board[i] === '') {
+                    game2.board[i] = 'O';
+                    if (checkWinner('O')) {
+                        game2.board[i] = '';
+                        return i;
+                    }
+                    game2.board[i] = '';
+                }
+            }
+            
+            // Block opponent's winning move
+            for (let i = 0; i < 9; i++) {
+                if (game2.board[i] === '') {
+                    game2.board[i] = 'X';
+                    if (checkWinner('X')) {
+                        game2.board[i] = '';
+                        return i;
+                    }
+                    game2.board[i] = '';
+                }
+            }
+            
+            // Take center if available
+            if (game2.board[4] === '') return 4;
+            
+            // Take corners
+            const corners = [0, 2, 6, 8];
+            const availableCorners = corners.filter(i => game2.board[i] === '');
+            if (availableCorners.length > 0) {
+                return availableCorners[Math.floor(Math.random() * availableCorners.length)];
+            }
+            
+            // Take any available cell
+            const availableCells = [];
+            for (let i = 0; i < 9; i++) {
+                if (game2.board[i] === '') {
+                    availableCells.push(i);
+                }
+            }
+            
+            return availableCells.length > 0 
+                ? availableCells[Math.floor(Math.random() * availableCells.length
